@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+
+    <div class="formulario">
+        <h1>Cálculo de compras</h1>
+
+        <form method="POST">
+
+            <label>Ingresa tu nombre:</label>
+            <input type="text" name="nombre"
+                   value="{{ request.form.get('nombre', '') }}" required>
+
+            <label>Ingresa tu edad:</label>
+            <input type="number" name="edad" min="0"
+                   value="{{ request.form.get('edad', '') }}" required>
+
+            <label>Ingresa la cantidad de tarros de pintura:</label>
+            <input type="number" name="cantidad" min="1"
+                   value="{{ request.form.get('cantidad', '') }}" required>
+
+            <button type="submit">Calcular</button>
+
+        </form>
+
+        {% if nombre %}
+            <p>Nombre del cliente: {{ nombre }}</p>
+            <p>Total sin descuento: ${{ total }}</p>
+            <p>Total a pagar: ${{ total_pagar }}</p>
+        {% endif %}
+
+        <a href="/">Volver al menú</a>
+    </div>
+
+</body>
+</html>
